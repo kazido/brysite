@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="midnight">
+<html lang="en" data-theme="myspace">
 
 <head>
     <meta charset="UTF-8">
@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="styles.css">
     <script>
         // Apply the saved theme before first paint to avoid a flash.
-        try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "midnight"; } catch (e) {}
+        try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "myspace"; } catch (e) {}
     </script>
 </head>
 
@@ -29,6 +29,7 @@
             <div class="sidebar-foot">
                 <label class="small muted" for="theme">Theme</label>
                 <select id="theme">
+                    <option value="myspace">MySpace</option>
                     <option value="midnight">Midnight</option>
                     <option value="mono">Mono</option>
                     <option value="ember">Ember</option>

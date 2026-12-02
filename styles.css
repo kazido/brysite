@@ -6,6 +6,11 @@
   --font: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
   color-scheme: dark;
 }
+[data-theme="myspace"] {
+  --bg: #000; --panel: #fff; --panel-2: #dce8f5; --border: #6699cc; --text: #000; --muted: #444;
+  --accent: #ff6600; --accent-rgb: 255 102 0; --accent-text: #003399; --on-accent: #fff; --radius: 0; --radius-lg: 0;
+  --font: Verdana, Geneva, Arial, sans-serif; color-scheme: light;
+}
 [data-theme="mono"] {
   --bg: #000; --panel: #070707; --panel-2: #121212; --border: #262626; --text: #f4f4f4; --muted: #8c8c8c;
   --accent: #fff; --accent-rgb: 255 255 255; --accent-text: #fff; --on-accent: #000; --radius: 3px; --radius-lg: 4px;
@@ -188,3 +193,25 @@ p { margin: 0 0 12px; }
   .player { left: 0; flex-wrap: wrap; } .p-info { width: 100%; order: -1; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* MySpace theme: flat white boxes with blue title bars, orange accents, no gradients or shadows */
+[data-theme="myspace"] body { font-size: 13px; background: #000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='2' height='2' fill='%23111'/%3E%3C/svg%3E"); }
+[data-theme="myspace"] .content { color: #fff; }
+[data-theme="myspace"] .sidebar { background: #fff; border-right: 0; border-bottom: 3px solid #ff6600; }
+[data-theme="myspace"] .brand { color: #003399; }
+[data-theme="myspace"] .logo { border-radius: 0; background: #ff6600; }
+[data-theme="myspace"] .nav { color: #003399; font-weight: bold; }
+[data-theme="myspace"] .nav:hover, [data-theme="myspace"] .nav.active { background: #ff9933; color: #000; }
+[data-theme="myspace"] .nav.active { box-shadow: none; }
+[data-theme="myspace"] .hero, [data-theme="myspace"] .app-card { background: #fff; border: 1px solid #6699cc; color: #000; }
+[data-theme="myspace"] .hero-photo img, [data-theme="myspace"] .app-card img { box-shadow: none; border-radius: 0; }
+[data-theme="myspace"] .panel, [data-theme="myspace"] .tile, [data-theme="myspace"] .track { color: #000; }
+[data-theme="myspace"] .panel h2 { background: #6699cc; color: #fff; margin: -18px -20px 12px; padding: 3px 8px; font-size: 13px; }
+[data-theme="myspace"] .section-title { background: #6699cc; color: #fff; padding: 3px 8px; letter-spacing: 0; text-transform: none; font-size: 13px; }
+[data-theme="myspace"] .view-head h1, [data-theme="myspace"] .view-head .muted { color: #fff; }
+[data-theme="myspace"] .empty { color: #fff; }
+[data-theme="myspace"] .tile:hover, [data-theme="myspace"] .card:hover .card-thumb, [data-theme="myspace"] .photo:hover { transform: none; border-color: #ff6600; }
+[data-theme="myspace"] a { text-decoration: underline; }
+[data-theme="myspace"] .btn { background: #ff9933; color: #000; border-color: #ff6600; font-weight: bold; }
+[data-theme="myspace"] .player { background: #fff; color: #000; }
+
