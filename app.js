@@ -13,14 +13,6 @@
   const fmtDate = (d) => (d ? new Date(d).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "");
   const fmtTime = (s) => (isFinite(s) ? Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0") : "0:00");
 
-  /* ---------- Theme ---------- */
-  const themeSel = $("theme");
-  themeSel.value = document.documentElement.dataset.theme;
-  themeSel.addEventListener("change", () => {
-    document.documentElement.dataset.theme = themeSel.value;
-    try { localStorage.setItem("theme", themeSel.value); } catch (e) {}
-  });
-
   /* ---------- Routing ---------- */
   function route() {
     const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";

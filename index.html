@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="myspace">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
@@ -8,93 +8,92 @@
     <meta name="description" content="Bryson's corner of the internet: films, photos, music and apps.">
     <link rel="icon" href="assets/clipdeck.png">
     <link rel="stylesheet" href="styles.css">
-    <script>
-        // Apply the saved theme before first paint to avoid a flash.
-        try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "myspace"; } catch (e) {}
-    </script>
 </head>
 
 <body>
-    <div class="app">
-        <aside class="sidebar">
-            <a class="brand" href="#home"><span class="logo">b</span> bry400</a>
-            <nav class="nav-list" id="nav">
-                <a class="nav" href="#home" data-view="home"><span class="ico">⌂</span><span class="lbl">Home</span></a>
-                <a class="nav" href="#films" data-view="films"><span class="ico">▶</span><span class="lbl">Films</span><span class="badge" id="n-films"></span></a>
-                <a class="nav" href="#photos" data-view="photos"><span class="ico">◩</span><span class="lbl">Photos</span><span class="badge" id="n-photos"></span></a>
-                <a class="nav" href="#music" data-view="music"><span class="ico">♪</span><span class="lbl">Music</span><span class="badge" id="n-music"></span></a>
-                <a class="nav" href="#apps" data-view="apps"><span class="ico">⬇</span><span class="lbl">Apps</span></a>
-                <a class="nav" href="#about" data-view="about"><span class="ico">☺</span><span class="lbl">About</span></a>
-            </nav>
-            <div class="sidebar-foot">
-                <label class="small muted" for="theme">Theme</label>
-                <select id="theme">
-                    <option value="myspace">MySpace</option>
-                    <option value="midnight">Midnight</option>
-                    <option value="mono">Mono</option>
-                    <option value="ember">Ember</option>
-                    <option value="light">Light</option>
-                    <option value="sakura">Sakura</option>
-                </select>
-            </div>
-        </aside>
+    <div class="page">
+        <div class="topbar">
+            <a class="brand" href="#home">bry400<span>.com</span></a>
+        </div>
+        <nav class="nav-list" id="nav">
+            <a class="nav" href="#home" data-view="home">Home</a>
+            <a class="nav" href="#films" data-view="films">Films<span class="badge" id="n-films"></span></a>
+            <a class="nav" href="#photos" data-view="photos">Photos<span class="badge" id="n-photos"></span></a>
+            <a class="nav" href="#music" data-view="music">Music<span class="badge" id="n-music"></span></a>
+            <a class="nav" href="#apps" data-view="apps">Apps</a>
+            <a class="nav" href="#about" data-view="about">About</a>
+        </nav>
 
         <main class="content" id="content" tabindex="-1">
             <!-- HOME -->
             <section class="view" id="view-home">
-                <div class="hero">
-                    <div class="hero-text">
-                        <p class="eyebrow">Hey, I'm Bryson</p>
-                        <h1>I go by <span class="accent">bry400</span>.</h1>
-                        <p class="lead">Bry for my name, 400 because I ride a Ninja 400. Software Engineering major. I like creative stuff 
-                            like making music and videos. I also like to code. And I love Geometry Dash.</p>
-                        <div class="row">
-                            <a class="btn primary" href="#films">Watch my films</a>
-                            <a class="btn" href="#apps">Get ClipDeck</a>
+                <div class="cols">
+                    <div class="left">
+                        <h1 class="name">bry400</h1>
+                        <p class="small">Bryson</p>
+                        <img class="profile-pic" src="media/photos/kermit-z125.jpeg" alt="Bry on his Z125">
+                        <p class="small">Kermit, my Z125</p>
+                        <p class="small links"><a href="#photos">View my photos</a> | <a href="#films">View my films</a></p>
+
+                        <div class="box">
+                            <h2>Bry400's Details</h2>
+                            <table class="details">
+                                <tr><td>Major:</td><td>Software Engineering</td></tr>
+                                <tr><td>Rides:</td><td>Ninja 400, Z125</td></tr>
+                                <tr><td>Plays:</td><td>Geometry Dash</td></tr>
+                                <tr><td>Makes:</td><td>Music, videos, mods</td></tr>
+                            </table>
+                        </div>
+
+                        <div class="box">
+                            <h2>Contacting Bry400</h2>
+                            <p>Discord: <b>bry400</b><br><a href="https://github.com/kazido" target="_blank" rel="noopener">GitHub</a></p>
                         </div>
                     </div>
-                    <figure class="hero-photo">
-                        <img src="media/photos/kermit-z125.jpeg" alt="Bry on his Z125">
-                        <figcaption>Kermit, my Z125</figcaption>
-                    </figure>
-                </div>
 
-                <h2 class="section-title">Jump in</h2>
-                <div class="tiles">
-                    <a class="tile" href="#films"><span class="tile-ico">▶</span><b>Films</b><span class="muted">Videos I've made</span></a>
-                    <a class="tile" href="#photos"><span class="tile-ico">◩</span><b>Photos</b><span class="muted">Bikes, places, things</span></a>
-                    <a class="tile" href="#music"><span class="tile-ico">♪</span><b>Music</b><span class="muted">Songs I've produced</span></a>
-                    <a class="tile" href="#apps"><span class="tile-ico">⬇</span><b>Apps</b><span class="muted">ClipDeck and more</span></a>
-                </div>
+                    <div class="right">
+                        <div class="box">
+                            <h2>Bry400's Blurbs</h2>
+                            <h3>About me:</h3>
+                            <p>Bry for my name, 400 because I ride a Ninja 400. Software Engineering major. I like creative stuff like making music and videos. I also like to code. And I love Geometry Dash.</p>
+                        </div>
 
-                <div id="latest" hidden>
-                    <h2 class="section-title">Latest photos</h2>
-                    <div class="photo-grid" id="latest-grid"></div>
+                        <div class="box">
+                            <h2>Bry400's Top 4</h2>
+                            <div class="tiles">
+                                <a class="tile" href="#films"><b>Films</b>Videos I've made</a>
+                                <a class="tile" href="#photos"><b>Photos</b>Bikes, places, things</a>
+                                <a class="tile" href="#music"><b>Music</b>Songs I've produced</a>
+                                <a class="tile" href="#apps"><b>Apps</b>ClipDeck and more</a>
+                            </div>
+                        </div>
+
+                        <div class="box" id="latest" hidden>
+                            <h2>Latest Photos</h2>
+                            <div class="photo-grid" id="latest-grid"></div>
+                        </div>
+                    </div>
                 </div>
             </section>
 
-            <!-- FILMS -->
             <section class="view" id="view-films" hidden>
                 <header class="view-head"><h1>Films</h1><p class="muted">Things I've shot and edited.</p></header>
                 <div class="card-grid" id="films-grid"></div>
                 <div class="empty" id="films-empty" hidden></div>
             </section>
 
-            <!-- PHOTOS -->
             <section class="view" id="view-photos" hidden>
                 <header class="view-head"><h1>Photos</h1><p class="muted">Click one to open it.</p></header>
                 <div class="photo-grid" id="photos-grid"></div>
                 <div class="empty" id="photos-empty" hidden></div>
             </section>
 
-            <!-- MUSIC -->
             <section class="view" id="view-music" hidden>
                 <header class="view-head"><h1>Music</h1><p class="muted">Songs I've made.</p></header>
                 <ol class="tracks" id="tracks"></ol>
                 <div class="empty" id="music-empty" hidden></div>
             </section>
 
-            <!-- APPS -->
             <section class="view" id="view-apps" hidden>
                 <header class="view-head"><h1>Apps</h1><p class="muted">Things I've built.</p></header>
                 <div id="apps-list"></div>
@@ -108,7 +107,6 @@
                 </div>
             </section>
 
-            <!-- ABOUT -->
             <section class="view" id="view-about" hidden>
                 <header class="view-head"><h1>About</h1></header>
                 <div class="about-grid">
@@ -144,6 +142,7 @@
                 </div>
             </section>
         </main>
+        <p class="footer small">&copy; bry400.com | <a href="#about">About</a> | <a href="https://github.com/kazido" target="_blank" rel="noopener">GitHub</a></p>
     </div>
 
     <!-- Persistent music player -->
