@@ -1,13 +1,25 @@
 {
   "home_blurb": "Bry for my name, 400 because I ride a Ninja 400. Software Engineering major. I like creative stuff like making music and videos. I also like to code. And I love Geometry Dash.",
   "details": [
-    { "label": "Major:", "value": "Software Engineering" },
-    { "label": "Rides:", "value": "Ninja 400, Z125" },
-    { "label": "Plays:", "value": "Geometry Dash" },
-    { "label": "Makes:", "value": "Music, videos, mods" }
+    {
+      "label": "Major:",
+      "value": "Software Engineering"
+    },
+    {
+      "label": "Motorcycles:",
+      "value": "Ninja 400 & Kawasaki Z125"
+    },
+    {
+      "label": "Plays:",
+      "value": "Geometry Dash, Rocket League, "
+    },
+    {
+      "label": "Hobbies:",
+      "value": "Making music, filming videos, developing mods, upgrading life with Claude"
+    }
   ],
-  "about_motorcycling": "I got into motorcycling in summer 2024. I wanted a bike for my birthday but my dad warned me against it. Midway through the summer my mom encouraged me to go get one and learn. They bought me a Kawasaki Z125 as my first bike. Thanks mom and dad. Then I realized I needed more power, so I bought my Ninja 400, and I love it.",
-  "about_programming": "I used to study software engineering, then realized what started as a hobby was becoming a chore, so now I'm a math major. I think I'm on attempt 4 at a degree... I also made a Discord gambling bot (fake money, don't worry) with levelable skills and leaderboards. It's only on my server and down half the time, lol.",
+  "about_motorcycling": "I got into motorcycling in summer 2024. I wanted a bike for my birthday but my dad warned me against it. Midway through the summer my mom encouraged me to go get one and learn. They bought me a Kawasaki Z125 as my first bike. Thanks mom and dad. Then I realized I needed more power, so I made the best irresponsible decision ever and bought my Ninja 400.",
+  "about_programming": "I used to study software engineering, then realized what started as a hobby was becoming a chore, so now I'm a math major. Edit: Math is hard, we are back to Software Engineering. I think I'm on attempt 4 at a degree... I also made a Discord gambling bot (fake money, don't worry) with levelable skills and leaderboards. It's only on my server and down half the time, lol.",
   "about_media": "The stuff that fills the Films, Photos and Music pages here.",
   "apps_mod_blurb": "A Geode mod with around 10k downloads."
 }
