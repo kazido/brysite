@@ -7,20 +7,22 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; media-src 'self' blob:; frame-src https://www.youtube-nocookie.com; connect-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'">
     <title>bry400</title>
     <meta name="description" content="Bryson's corner of the internet: films, photos, music and apps.">
-    <link rel="icon" href="assets/clipdeck.png">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="stylesheet" href="styles.css?v=3">
 </head>
 
 <body>
+    <div class="themes" id="themes" role="group" aria-label="Theme"><span class="th-label">Theme</span></div>
+    <canvas id="shapes" aria-hidden="true"></canvas>
     <div class="page">
         <div class="topbar">
             <a class="brand" href="#home">bry400<span>.com</span></a>
         </div>
         <nav class="nav-list" id="nav">
             <a class="nav" href="#home" data-view="home">Home</a>
-            <a class="nav" href="#films" data-view="films">Films<span class="badge" id="n-films"></span></a>
-            <a class="nav" href="#photos" data-view="photos">Photos<span class="badge" id="n-photos"></span></a>
-            <a class="nav" href="#music" data-view="music">Music<span class="badge" id="n-music"></span></a>
+            <a class="nav" href="#films" data-view="films">Films</a>
+            <a class="nav" href="#photos" data-view="photos">Photos</a>
+            <a class="nav" href="#music" data-view="music">Music</a>
             <a class="nav" href="#apps" data-view="apps">Apps</a>
             <a class="nav" href="#typing" data-view="typing">Typing</a>
             <a class="nav" href="#about" data-view="about">About</a>
@@ -31,14 +33,11 @@
             <section class="view" id="view-home">
                 <div class="cols">
                     <div class="left">
-                        <h1 class="name">bry400</h1>
-                        <p class="small">Bryson</p>
                         <img class="profile-pic" src="media/photos/kermit-z125.jpeg" alt="Bry on his Z125">
                         <p class="small">Kermit, my Z125</p>
-                        <p class="small links"><a href="#photos">View my photos</a> | <a href="#films">View my films</a></p>
 
                         <div class="box">
-                            <h2>Bry400's Details</h2>
+                            <h2>Details</h2>
                             <table class="details" data-cms-details="details">
                                 <tr><td>Major:</td><td>Software Engineering</td></tr>
                                 <tr><td>Rides:</td><td>Ninja 400, Z125</td></tr>
@@ -46,58 +45,48 @@
                                 <tr><td>Makes:</td><td>Music, videos, mods</td></tr>
                             </table>
                         </div>
+                    </div>
 
+                    <div class="mid">
                         <div class="box">
-                            <h2>Contacting Bry400</h2>
-                            <p>Discord: <b>bry400</b><br><a href="https://github.com/kazido" target="_blank" rel="noopener">GitHub</a></p>
+                            <h2>About me</h2>
+                            <p class="blurb" data-cms="home_blurb">Bry for my name, 400 because I ride a Ninja 400. Software Engineering major. I like creative stuff like making music and videos. I also like to code. And I love Geometry Dash.</p>
                         </div>
                     </div>
 
                     <div class="right">
-                        <div class="box">
-                            <h2>Bry400's Blurbs</h2>
-                            <h3>About me:</h3>
-                            <p data-cms="home_blurb">Bry for my name, 400 because I ride a Ninja 400. Software Engineering major. I like creative stuff like making music and videos. I also like to code. And I love Geometry Dash.</p>
-                        </div>
-
-                        <div class="box">
-                            <h2>Bry400's Top 4</h2>
-                            <div class="tiles">
-                                <a class="tile" href="#films"><b>Films</b>Videos I've made</a>
-                                <a class="tile" href="#photos"><b>Photos</b>Bikes, places, things</a>
-                                <a class="tile" href="#music"><b>Music</b>Songs I've produced</a>
-                                <a class="tile" href="#apps"><b>Apps</b>ClipDeck and more</a>
-                            </div>
-                        </div>
-
                         <div class="box" id="latest" hidden>
                             <h2>Latest Photos</h2>
-                            <div class="photo-grid" id="latest-grid"></div>
+                            <div class="thumb-grid" id="latest-grid"></div>
+                        </div>
+                        <div class="box" hidden>
+                            <h2>Songs</h2>
+                            <div id="home-songs"></div>
                         </div>
                     </div>
                 </div>
             </section>
 
             <section class="view" id="view-films" hidden>
-                <header class="view-head"><h1>Films</h1><p class="muted">Things I've shot and edited.</p></header>
+                <header class="view-head"><h1>Films</h1></header>
                 <div class="card-grid" id="films-grid"></div>
                 <div class="empty" id="films-empty" hidden></div>
             </section>
 
             <section class="view" id="view-photos" hidden>
-                <header class="view-head"><h1>Photos</h1><p class="muted">Click one to open it.</p></header>
+                <header class="view-head"><h1>Photos</h1></header>
                 <div class="photo-grid" id="photos-grid"></div>
                 <div class="empty" id="photos-empty" hidden></div>
             </section>
 
             <section class="view" id="view-music" hidden>
-                <header class="view-head"><h1>Music</h1><p class="muted">Songs I've made.</p></header>
+                <header class="view-head"><h1>Music</h1></header>
                 <ol class="tracks" id="tracks"></ol>
                 <div class="empty" id="music-empty" hidden></div>
             </section>
 
             <section class="view" id="view-apps" hidden>
-                <header class="view-head"><h1>Apps</h1><p class="muted">Things I've built.</p></header>
+                <header class="view-head"><h1>Apps</h1></header>
                 <div id="apps-list"></div>
                 <h2 class="section-title">Also: Geometry Dash mod</h2>
                 <div class="panel row-between">
@@ -105,12 +94,12 @@
                         <b>No Block Glow</b>
                         <p class="muted small" data-cms="apps_mod_blurb">A Geode mod with around 10k downloads.</p>
                     </div>
-                    <a class="btn" href="https://geode-sdk.org/mods/bry400.no_block_glow" target="_blank" rel="noopener">View on Geode ↗</a>
+                    <a class="btn" href="https://geode-sdk.org/mods/bry400.no_block_glow" target="_blank" rel="noopener">View on Geode</a>
                 </div>
             </section>
 
             <section class="view" id="view-typing" hidden>
-                <header class="view-head"><h1>Typing Test</h1><p class="muted">30 seconds. Type the words, space moves to the next one.</p></header>
+                <header class="view-head"><h1>Typing Test</h1></header>
                 <div class="panel">
                     <div class="t-stats small"><span>Time: <b id="t-time">30</b></span> <span>WPM: <b id="t-wpm">0</b></span> <span>Accuracy: <b id="t-acc">100</b>%</span> <span>Best: <b id="t-best">0</b></span></div>
                     <div class="t-words" id="t-words"></div>
@@ -142,10 +131,6 @@
                             Discord gambling bot (fake money, don't worry) with levelable skills and leaderboards. It's
                             only on my server and down half the time, lol.</p>
                     </div>
-                    <div class="panel">
-                        <h2>Videography, photos &amp; music</h2>
-                        <p data-cms="about_media">The stuff that fills the Films, Photos and Music pages here.</p>
-                    </div>
                 </div>
 
                 <h2 class="section-title">Contact</h2>
@@ -159,16 +144,16 @@
 
     <!-- Persistent music player -->
     <div class="player" id="player" hidden>
+        <div class="pl-bar" id="pl-bar"><span class="pl-title"><span aria-hidden="true">&#9834;</span> <b id="p-title">&mdash;</b></span></div>
         <canvas id="viz" aria-hidden="true"></canvas>
-        <button class="pbtn" id="p-prev" aria-label="Previous">⏮</button>
-        <button class="pbtn big" id="p-toggle" aria-label="Play or pause">▶</button>
-        <button class="pbtn" id="p-next" aria-label="Next">⏭</button>
-        <div class="p-info"><b id="p-title">—</b></div>
-        <span class="small muted" id="p-cur">0:00</span>
-        <input type="range" id="p-seek" min="0" max="1000" value="0" aria-label="Seek">
-        <span class="small muted" id="p-dur">0:00</span>
-        <span class="small" title="Volume">🔊</span>
-        <input type="range" id="p-vol" min="0" max="100" value="50" aria-label="Volume">
+        <div class="pl-ctrl">
+        <button class="pbtn" id="p-prev" aria-label="Previous"><svg class="" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="3" height="14" rx="1"/><path d="M19 5.5v13a1 1 0 0 1-1.6.8l-8.7-6.5a1 1 0 0 1 0-1.6l8.7-6.5A1 1 0 0 1 19 5.5z"/></svg></button>
+        <button class="pbtn big" id="p-toggle" aria-label="Play or pause"><svg class="i-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.5-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg></button>
+        <button class="pbtn" id="p-next" aria-label="Next"><svg class="" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="16" y="5" width="3" height="14" rx="1"/><path d="M5 5.5v13a1 1 0 0 0 1.6.8l8.7-6.5a1 1 0 0 0 0-1.6L6.6 4.7A1 1 0 0 0 5 5.5z"/></svg></button>
+        <button class="mbtn" id="p-muffle" type="button" aria-pressed="false" title="Muffle the sound, like it's playing in another room">Muffle</button>
+        </div>
+        <div class="pl-row"><span class="small" id="p-cur">0:00</span><div class="rng" id="p-seek" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="rng-fill"></div><div class="rng-star"></div></div><span class="small" id="p-dur">0:00</span></div>
+        <div class="pl-row"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Volume"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><div class="rng" id="p-vol" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><div class="rng-fill"></div><div class="rng-star"></div></div></div>
         <audio id="audio" preload="none"></audio>
     </div>
 
@@ -181,7 +166,7 @@
         <div class="lb-cap" id="lb-cap"></div>
     </div>
 
-    <script src="app.js"></script>
+    <script src="app.js?v=3"></script>
 </body>
 
 </html>

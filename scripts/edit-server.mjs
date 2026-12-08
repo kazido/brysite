@@ -1,6 +1,7 @@
 // Local dev server with click-to-edit. Run: node scripts/edit-server.mjs  then open http://localhost:8080/?edit
 import http from "node:http";
 import fs from "node:fs/promises";
+import { createReadStream } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -22,7 +23,18 @@ http.createServer(async (req, res) => {
     if (p.endsWith("/")) p += "index.html";
     const file = path.join(root, p);
     if (!file.startsWith(root + path.sep)) { res.writeHead(403).end(); return; }
-    const data = await fs.readFile(file);
-    res.writeHead(200, { "Content-Type": types[path.extname(file)] || "application/octet-stream", "Cache-Control": "no-store" }).end(data);
+    const stat = await fs.stat(file);
+    const type = types[path.extname(file)] || "application/octet-stream";
+    const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || "");
+    if (range && stat.size) {
+      const start = range[1] ? Number(range[1]) : Math.max(0, stat.size - Number(range[2]));
+      const end = range[1] && range[2] ? Math.min(Number(range[2]), stat.size - 1) : stat.size - 1;
+      if (start > end || start >= stat.size) { res.writeHead(416, { "Content-Range": `bytes */${stat.size}` }).end(); return; }
+      res.writeHead(206, { "Content-Type": type, "Content-Range": `bytes ${start}-${end}/${stat.size}`, "Content-Length": end - start + 1, "Accept-Ranges": "bytes", "Cache-Control": "no-store" });
+      createReadStream(file, { start, end }).pipe(res);
+      return;
+    }
+    res.writeHead(200, { "Content-Type": type, "Content-Length": stat.size, "Accept-Ranges": "bytes", "Cache-Control": "no-store" });
+    createReadStream(file).pipe(res);
   } catch { res.writeHead(404).end("Not found"); }
 }).listen(8080, "127.0.0.1", () => console.log("Editing at http://localhost:8080/?edit  (Ctrl+C to stop)"));
