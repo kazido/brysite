@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; media-src 'self' blob:; frame-src https://www.youtube-nocookie.com; connect-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'">
     <title>bry400</title>
     <meta name="description" content="Bryson's corner of the internet: films, photos, music and apps.">
     <link rel="icon" href="assets/clipdeck.png">
@@ -21,6 +22,7 @@
             <a class="nav" href="#photos" data-view="photos">Photos<span class="badge" id="n-photos"></span></a>
             <a class="nav" href="#music" data-view="music">Music<span class="badge" id="n-music"></span></a>
             <a class="nav" href="#apps" data-view="apps">Apps</a>
+            <a class="nav" href="#typing" data-view="typing">Typing</a>
             <a class="nav" href="#about" data-view="about">About</a>
         </nav>
 
@@ -37,7 +39,7 @@
 
                         <div class="box">
                             <h2>Bry400's Details</h2>
-                            <table class="details">
+                            <table class="details" data-cms-details="details">
                                 <tr><td>Major:</td><td>Software Engineering</td></tr>
                                 <tr><td>Rides:</td><td>Ninja 400, Z125</td></tr>
                                 <tr><td>Plays:</td><td>Geometry Dash</td></tr>
@@ -55,7 +57,7 @@
                         <div class="box">
                             <h2>Bry400's Blurbs</h2>
                             <h3>About me:</h3>
-                            <p>Bry for my name, 400 because I ride a Ninja 400. Software Engineering major. I like creative stuff like making music and videos. I also like to code. And I love Geometry Dash.</p>
+                            <p data-cms="home_blurb">Bry for my name, 400 because I ride a Ninja 400. Software Engineering major. I like creative stuff like making music and videos. I also like to code. And I love Geometry Dash.</p>
                         </div>
 
                         <div class="box">
@@ -101,9 +103,19 @@
                 <div class="panel row-between">
                     <div>
                         <b>No Block Glow</b>
-                        <p class="muted small">A Geode mod with around 10k downloads.</p>
+                        <p class="muted small" data-cms="apps_mod_blurb">A Geode mod with around 10k downloads.</p>
                     </div>
                     <a class="btn" href="https://geode-sdk.org/mods/bry400.no_block_glow" target="_blank" rel="noopener">View on Geode ↗</a>
+                </div>
+            </section>
+
+            <section class="view" id="view-typing" hidden>
+                <header class="view-head"><h1>Typing Test</h1><p class="muted">30 seconds. Type the words, space moves to the next one.</p></header>
+                <div class="panel">
+                    <div class="t-stats small"><span>Time: <b id="t-time">30</b></span> <span>WPM: <b id="t-wpm">0</b></span> <span>Accuracy: <b id="t-acc">100</b>%</span> <span>Best: <b id="t-best">0</b></span></div>
+                    <div class="t-words" id="t-words"></div>
+                    <input type="text" id="t-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Click here and start typing...">
+                    <button class="btn" id="t-reset" type="button">Restart</button>
                 </div>
             </section>
 
@@ -112,7 +124,7 @@
                 <div class="about-grid">
                     <div class="panel">
                         <h2>Motorcycling</h2>
-                        <p>I got into motorcycling in summer 2024. I wanted a bike for my birthday but my dad warned me
+                        <p data-cms="about_motorcycling">I got into motorcycling in summer 2024. I wanted a bike for my birthday but my dad warned me
                             against it. Midway through the summer my mom encouraged me to go get one and learn. They
                             bought me a Kawasaki Z125 as my first bike. Thanks mom and dad. Then I realized I needed
                             more power, so I bought my Ninja 400, and I love it.</p>
@@ -125,14 +137,14 @@
                     </div>
                     <div class="panel">
                         <h2>Programming</h2>
-                        <p>I used to study software engineering, then realized what started as a hobby was becoming a
+                        <p data-cms="about_programming">I used to study software engineering, then realized what started as a hobby was becoming a
                             chore, so now I'm a math major. I think I'm on attempt 4 at a degree... I also made a
                             Discord gambling bot (fake money, don't worry) with levelable skills and leaderboards. It's
                             only on my server and down half the time, lol.</p>
                     </div>
                     <div class="panel">
                         <h2>Videography, photos &amp; music</h2>
-                        <p>The stuff that fills the Films, Photos and Music pages here.</p>
+                        <p data-cms="about_media">The stuff that fills the Films, Photos and Music pages here.</p>
                     </div>
                 </div>
 
@@ -147,6 +159,7 @@
 
     <!-- Persistent music player -->
     <div class="player" id="player" hidden>
+        <canvas id="viz" aria-hidden="true"></canvas>
         <button class="pbtn" id="p-prev" aria-label="Previous">⏮</button>
         <button class="pbtn big" id="p-toggle" aria-label="Play or pause">▶</button>
         <button class="pbtn" id="p-next" aria-label="Next">⏭</button>
@@ -154,6 +167,8 @@
         <span class="small muted" id="p-cur">0:00</span>
         <input type="range" id="p-seek" min="0" max="1000" value="0" aria-label="Seek">
         <span class="small muted" id="p-dur">0:00</span>
+        <span class="small" title="Volume">🔊</span>
+        <input type="range" id="p-vol" min="0" max="100" value="50" aria-label="Volume">
         <audio id="audio" preload="none"></audio>
     </div>
 

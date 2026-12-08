@@ -1,0 +1,37 @@
+media:
+  - name: photos
+    label: Photos
+    input: media/photos
+    output: /media/photos
+  - name: films
+    label: Films
+    input: media/films
+    output: /media/films
+  - name: music
+    label: Music
+    input: media/music
+    output: /media/music
+  - name: downloads
+    label: Downloads
+    input: downloads
+    output: /downloads
+
+content:
+  - name: site
+    label: Site text
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - { name: home_blurb, label: Home blurb, type: text }
+      - name: details
+        label: Details table
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Label, type: string }
+          - { name: value, label: Value, type: string }
+      - { name: about_motorcycling, label: About - Motorcycling, type: text }
+      - { name: about_programming, label: About - Programming, type: text }
+      - { name: about_media, label: About - Videography/photos/music, type: text }
+      - { name: apps_mod_blurb, label: Apps - mod blurb, type: text }
